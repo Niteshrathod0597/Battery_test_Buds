@@ -1,0 +1,13 @@
+# Gradle & build outputs
+.gradle/
+build/
+app/build/
+.kotlin/
+
+# IDE & local config
+.idea/
+local.properties
+*.iml
+
+# Firebase config (keep local; do not commit to public repos)
+app/google-services.json
