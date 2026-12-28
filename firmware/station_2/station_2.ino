@@ -64,14 +64,15 @@ void loop() {
     http.begin(net, String(DB_URL) + "/stations/" + STATION + "/live.json");
     http.setTimeout(2000);
     http.addHeader("Content-Type", "application/json");
+    int rssi = WiFi.RSSI();
     char body[128];
-    snprintf(body, sizeof(body), "{\"left_rms\":%.1f,\"right_rms\":%.1f,\"ts\":{\".sv\":\"timestamp\"}}", l, r);
+    snprintf(body, sizeof(body), "{\"left_rms\":%.1f,\"right_rms\":%.1f,\"rssi\":%d,\"ts\":{\".sv\":\"timestamp\"}}", l, r, rssi);
     int code = http.PATCH(String(body));
     if (code > 0) {
       http.getString();
-      Serial.printf("L=%.1f R=%.1f HTTP=%d\n", l, r, code);
+      Serial.printf("L=%.1f R=%.1f RSSI=%ddBm HTTP=%d\n", l, r, rssi, code);
     } else {
-      Serial.printf("L=%.1f R=%.1f HTTP error %d (%s)\n", l, r, code, http.errorToString(code).c_str());
+      Serial.printf("L=%.1f R=%.1f RSSI=%ddBm HTTP error %d (%s)\n", l, r, rssi, code, http.errorToString(code).c_str());
     }
     http.end();
   } else {
